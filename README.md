@@ -83,6 +83,21 @@ Um **YOLOv8 nano** foi ajustado numa GTX 1650 com quadros dos vídeos cedidos, u
 
 ## Dados e licenças
 
-- Os 4 cortes de vídeo em `site/video/` (2 min cada) vêm do material cedido pela Bovinu's, com rostos já borrados na origem. Os vídeos completos e os quadros de treino **não** estão aqui.
-- O detector é **YOLOv8 (Ultralytics, AGPL-3.0)**. Uma implantação comercial exige revisar licenças.
-- Bibliotecas: GSAP, TensorFlow.js com COCO-SSD e onnxruntime-web, cada uma com a própria licença.
+- Os 4 cortes de vídeo em `site/video/` (2 min cada) vêm do material cedido pela Bovinu's, com rostos já borrados na origem. Os vídeos completos e os quadros de treino não estão aqui.
+- O detector é **YOLOv8 (Ultralytics, AGPL-3.0)**. Uma implantação comercial exige revisar as licenças.
+- Bibliotecas: **GSAP, TensorFlow.js com COCO-SSD e onnxruntime-web**, cada uma com sua própria licença.
+
+### Autoria e direitos autorais
+
+O projeto **Vendo o Invisível** foi desenvolvido pela equipe **BIG Tech**, no Hackathon Tech FMU 2026.2.
+
+**Desenvolvedores:**
+- Breno Santiago Sarcero
+- Igor de Souza Silva
+- Giovanna Martinez Belasques Gomes
+
+Os materiais originais desenvolvidos pela equipe estão sujeitos à licença proprietária descrita no arquivo [LICENSE](LICENSE).
+
+A cópia, modificação, redistribuição ou utilização comercial desses materiais depende de autorização prévia e por escrito dos respectivos titulares.
+
+**© 2026 BIG Tech. Todos os direitos reservados aos respectivos titulares.**
