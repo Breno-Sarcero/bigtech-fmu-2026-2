@@ -1,56 +1,59 @@
-LICENÇA PROPRIETÁRIA DE USO — VENDO O INVISÍVEL
-Copyright © 2026 BIG Tech
+# LICENÇA PROPRIETÁRIA DE USO — VENDO O INVISÍVEL
 
-Desenvolvedores:
+**Copyright © 2026 BIG Tech**
+
+**Desenvolvedores:**
 - Breno Santiago Sarcero
 - Igor de Souza Silva
 - Giovanna Martinez Belasques Gomes
 
-Todos os direitos reservados.
+Todos os direitos reservados aos respectivos titulares.
 
-1. Propriedade intelectual
-O projeto Vendo o Invisível, desenvolvido pela equipe BIG Tech no Hackathon Tech FMU 2026.2, é protegido pela legislação aplicável de direitos autorais, incluindo a Lei nº 9.610/1998 (Lei de Direitos Autorais).
+## 1. Propriedade intelectual
+O projeto **Vendo o Invisível**, desenvolvido pela equipe BIG Tech no Hackathon Tech FMU 2026.2, é protegido pela legislação aplicável de direitos autorais, incluindo a Lei nº 9.610/1998 (Lei de Direitos Autorais).
+Esta licença se aplica exclusivamente aos materiais originais desenvolvidos pela equipe, incluindo código-fonte de autoria própria, documentação, textos, layouts, apresentações e elementos visuais originais.
 
-Esta licença se aplica exclusivamente aos materiais originais desenvolvidos pela equipe, incluindo código-fonte, documentação, textos, layouts, apresentações e elementos visuais de autoria própria.
+## 2. Restrições de uso
+Sem autorização prévia e expressa, por escrito, dos respectivos titulares dos direitos, é proibido:
 
-2. Restrições de uso
-Sem autorização prévia e expressa, por escrito, dos titulares dos direitos, é proibido:
+- Copiar ou reproduzir, total ou parcialmente, os materiais originais protegidos por esta licença;
+- Modificar, adaptar, traduzir ou criar trabalhos derivados desses materiais;
+- Redistribuir, publicar ou sublicenciar esses materiais;
+- Utilizar comercialmente os materiais originais sem autorização.
 
-- Copiar ou reproduzir, total ou parcialmente, os materiais originais do projeto;
-- Modificar, adaptar, traduzir ou criar trabalhos derivados;
-- Redistribuir, publicar ou sublicenciar os materiais;
-- Utilizar o projeto ou seus componentes originais para fins comerciais.
+A disponibilização pública do repositório no GitHub não representa concessão de autorização para usos não permitidos por esta licença.
 
-A disponibilização pública do repositório no GitHub não representa concessão de autorização para os usos acima.
+## 3. Uso comercial
+A utilização comercial dos materiais originais desenvolvidos pela equipe depende de autorização prévia e por escrito dos respectivos titulares.
+As condições comerciais, incluindo valores, finalidade, prazo e alcance da autorização, deverão ser definidas em instrumento próprio.
+Esta seção não concede direitos sobre componentes de terceiros nem substitui as obrigações de suas respectivas licenças.
 
-3. Uso comercial
-Qualquer utilização comercial do projeto dependerá de autorização prévia e da celebração de um contrato de licença específico, mediante negociação entre as partes.
+## 4. Créditos e autoria
+A autoria e as contribuições do projeto devem ser atribuídas aos integrantes da equipe BIG Tech:
 
-As condições comerciais, incluindo valores, finalidade, prazo e alcance da autorização, deverão ser definidas por escrito.
-
-4. Créditos e autoria
-A autoria do projeto deve ser atribuída aos três integrantes da equipe BIG Tech:
 - Breno Santiago Sarcero;
 - Igor de Souza Silva;
 - Giovanna Martinez Belasques Gomes.
 
-A atribuição de créditos não concede, por si só, autorização para copiar, modificar, distribuir ou explorar comercialmente o projeto.
+A atribuição de créditos não concede, por si só, autorização para copiar, modificar, distribuir ou explorar comercialmente os materiais protegidos por esta licença.
 
-5. Componentes e materiais de terceiros
-Esta licença não substitui nem altera as licenças de bibliotecas, frameworks, ferramentas, modelos ou outros componentes de terceiros utilizados no projeto.
-Materiais fornecidos pelo estabelecimento Bovinu's, incluindo vídeos, imagens, dados e demais conteúdos, permanecem sujeitos aos direitos de seus respectivos titulares e às autorizações aplicáveis.
-Cada componente de terceiros deverá respeitar sua própria licença, incluindo, quando aplicável, os termos da licença AGPL-3.0 do Ultralytics YOLOv8.
+## 5. Componentes e materiais de terceiros
+Esta licença protege exclusivamente os materiais originais desenvolvidos pela equipe BIG Tech.
+Bibliotecas, frameworks, ferramentas, modelos e demais componentes de terceiros continuam sujeitos às suas respectivas licenças, que prevalecem sobre qualquer disposição desta licença.
 
-6. Ausência de garantia
+O projeto utiliza Ultralytics YOLOv8, licenciado sob AGPL-3.0. Seu uso, distribuição e eventuais aplicações comerciais deverão respeitar integralmente os termos dessa licença ou de uma licença comercial específica.
+Os vídeos, imagens, dados e demais materiais fornecidos pela Bovinu's permanecem sujeitos aos direitos de seus respectivos titulares e às autorizações aplicáveis.
+
+## 6. Ausência de garantia
 O projeto é disponibilizado para fins acadêmicos e demonstrativos, sem garantia de funcionamento, disponibilidade, adequação a uma finalidade específica ou ausência de erros.
 
-7. Autorizações
-Qualquer solicitação de uso, reprodução, modificação, distribuição ou exploração comercial dos materiais originais deverá ser apresentada aos titulares dos direitos e formalizada por escrito.
+## 7. Autorizações
+Qualquer solicitação de uso, reprodução, modificação, distribuição ou exploração comercial dos materiais originais protegidos por esta licença deverá ser apresentada aos respectivos titulares e formalizada por escrito.
 
 A ausência de resposta não deve ser interpretada como autorização.
 
 ---
 
-BIG Tech — Hackathon Tech FMU 2026.2
+**BIG Tech — Hackathon Tech FMU 2026.2**
 
-Todos os direitos reservados.
+**© 2026 — Todos os direitos reservados aos respectivos titulares.**
