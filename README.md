@@ -2,6 +2,8 @@
 
 Projeto da equipe **BIG Tech** (**B**reno, **I**gor e **G**iovanna) no **Hackathon Tech FMU 2026.2**, para a Bovinu's Grill & Beer – Augusta (buffet por quilo).
 
+🥉 **3º lugar no Hackathon Tech FMU 2026.2.**
+
 > A casa já tem câmeras e um sistema de caixa, mas o salão não vira dado. Propomos **medir primeiro, decidir depois**, usando o que já existe.
 
 | | |
@@ -14,6 +16,15 @@ Projeto da equipe **BIG Tech** (**B**reno, **I**gor e **G**iovanna) no **Hackath
 [![Assistir ao vídeo (1 min 48 s)](video/capa.png)](https://breno-sarcero.github.io/bigtech-fmu-2026-2/video/)
 
 *Clique na imagem para assistir ao vídeo.*
+
+## 🥉 3º lugar
+
+![Foto no dia da apresentação](fotos/equipe.jpeg)
+
+| | |
+|---|---|
+| ![Participantes do Hackathon Tech FMU 2026.2](fotos/turma.jpeg) | ![Divulgação do Hackathon pela FMU Tech](fotos/divulgacao-fmu.jpeg) |
+| Participantes do hackathon | Divulgação do evento (FMU Tech, design de Hercules Ramos) |
 
 ## O problema e a nossa resposta
 
@@ -66,6 +77,7 @@ node site/js/mesas-core.test.js     # testes da lógica (também fila-core e cub
 README.md        esta página: resumo, links e como rodar
 site/            o protótipo (HTML, CSS, JS e bibliotecas)
 prints/          as 5 capturas de tela do protótipo
+fotos/           fotos do evento
 video/           vídeo de apresentação (1 min 48 s)
 slides/          apresentação de 5 slides, em PDF e PPTX
 docs/            documentação (veja abaixo)

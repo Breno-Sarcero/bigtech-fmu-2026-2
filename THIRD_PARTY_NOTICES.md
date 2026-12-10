@@ -11,6 +11,8 @@ Estes componentes **não** são cobertos pela licença da equipe. Cada um segue 
 
 Os vídeos em `site/video/` e os quadros usados nas imagens vêm do material cedido pela Bovinu's para o hackathon e pertencem aos respectivos titulares.
 
+As fotos e a arte de divulgação em `fotos/` registram o evento, pertencem aos respectivos autores (a arte é de Hercules Ramos, para a FMU Tech) e não são cobertas pela licença da equipe.
+
 ## MIT (core-js)
 
 Copyright (c) 2014-2023 Denis Pushkarev
