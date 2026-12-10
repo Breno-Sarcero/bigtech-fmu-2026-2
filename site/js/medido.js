@@ -1,4 +1,4 @@
-/* Gráficos medidos: ocupação de mesas nos cortes reais (data/medicao-cortes.json, gerado por ml/medir_cortes.py). */
+/* Gráficos medidos: ocupação de mesas nos cortes reais (data/medicao-cortes.json, gerado no hackathon). */
 (function () {
   const cvs = { buffet1: document.getElementById('mdC1'), buffet2: document.getElementById('mdC2') };
   if (!cvs.buffet1) return;

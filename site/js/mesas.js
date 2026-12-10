@@ -65,8 +65,8 @@
     const f = e.target.files[0]; if (!f) return;
     stopMedia(); resetZones(); calibrated = true;     // vídeo novo: as mesas são marcadas à mão (calibração da câmera)
     const url = URL.createObjectURL(f);
-    if (f.type.startsWith('image/')) { imageEl = new Image(); imageEl.onload = () => { setMode('image', 'foto · detecção real'); ensureModel(); ensureYolo(); }; imageEl.src = url; }
-    else { video.src = url; video.loop = true; await video.play().catch(() => {}); setMode('video', 'vídeo · detecção real'); ensureModel(); ensureYolo(); }
+    if (f.type.startsWith('image/')) { imageEl = new Image(); imageEl.onload = () => { setMode('image', 'foto · detecção real'); ensureModel(); }; imageEl.src = url; }
+    else { video.src = url; video.loop = true; await video.play().catch(() => {}); setMode('video', 'vídeo · detecção real'); ensureModel(); }
     hint.textContent = 'Arraste sobre a imagem para marcar cada mesa (é a calibração da câmera, feita uma vez). A IA conta clientes, garçom e objetos dentro de cada uma.';
   });
   $('mesaSim').addEventListener('click', () => { stopMedia(); resetZones(); calibrated = false; startSim(); });
@@ -86,7 +86,7 @@
     const c = CAMERAS[key];
     stopMedia(); resetZones(); calibrated = true;
     video.src = c.src; video.loop = true; await video.play().catch(() => {});
-    setMode('video', c.label); ensureModel(); ensureYolo();
+    setMode('video', c.label); ensureModel();
     c.mesas.forEach(m => addZone(m[0], m[1], m[2], m[3], null, 'calibrada'));
     hint.textContent = '';
   }
@@ -145,43 +145,33 @@
     for (let i = 0; i < d.length; i += 16) { R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; }
     return n ? [R / n, G / n, B / n] : null;
   }
-  // ---------- detector de pessoas treinado nas câmeras da Bovinu's (YOLOv8 nano, ONNX no navegador) ----------
-  // Ajustado (fine-tune) com quadros dos vídeos cedidos; roda localmente, sem enviar nada a servidor.
-  const YOLO_SIZE = 960, YOLO_CONF = 0.35, YOLO_IOU = 0.5;
-  let yolo = null, yoloLoading = false;
-  const lc = document.createElement('canvas'); lc.width = lc.height = YOLO_SIZE;
-  const lctx = lc.getContext('2d', { willReadFrequently: true });
-  async function ensureYolo() {
-    if (yolo || yoloLoading) return;
-    yoloLoading = true;
-    try {
-      await loadScript('vendor/ort/ort.wasm.min.js');
-      ort.env.wasm.wasmPaths = new URL('vendor/ort/', location.href).href; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = true;   // proxy: a inferência roda num worker e não trava a página
-      yolo = await ort.InferenceSession.create('models/mesas-yolov8n.onnx', { executionProviders: ['wasm'] });
-    } catch (e) { console.warn('YOLO indisponível, usando COCO-SSD', e); }
-    yoloLoading = false;
+  // ---------- detecção em recortes: pessoas pequenas (câmera no alto) somem no quadro inteiro ----------
+  // O quadro é analisado inteiro e em 4x3 recortes ampliados; caixas repetidas são descartadas.
+  const GRID_X = 4, GRID_Y = 3, OVERLAP = 1.25;
+  const tile = document.createElement('canvas');
+  const tctx = tile.getContext('2d');
+  const full = document.createElement('canvas');          // quadro congelado em resolução nativa
+  function repetida(a, b) {                                // mesma classe cobrindo quase a mesma área
+    if (a.class !== b.class) return false;
+    const [ax, ay, aw, ah] = a.bbox, [bx, by, bw, bh] = b.bbox;
+    const i = Math.max(0, Math.min(ax + aw, bx + bw) - Math.max(ax, bx)) * Math.max(0, Math.min(ay + ah, by + bh) - Math.max(ay, by));
+    return i / (Math.min(aw * ah, bw * bh) || 1) > 0.6;
   }
-  async function yoloPersons(el, vw, vh) {
-    const s = Math.min(YOLO_SIZE / vw, YOLO_SIZE / vh), ox = (YOLO_SIZE - vw * s) / 2, oy = (YOLO_SIZE - vh * s) / 2;
-    lctx.fillStyle = 'rgb(114,114,114)'; lctx.fillRect(0, 0, YOLO_SIZE, YOLO_SIZE);
-    lctx.drawImage(el, ox, oy, vw * s, vh * s);
-    const px = lctx.getImageData(0, 0, YOLO_SIZE, YOLO_SIZE).data, n = YOLO_SIZE * YOLO_SIZE, inp = new Float32Array(3 * n);
-    for (let i = 0; i < n; i++) { inp[i] = px[i * 4] / 255; inp[n + i] = px[i * 4 + 1] / 255; inp[2 * n + i] = px[i * 4 + 2] / 255; }
-    const out = (await yolo.run({ [yolo.inputNames[0]]: new ort.Tensor('float32', inp, [1, 3, YOLO_SIZE, YOLO_SIZE]) }))[yolo.outputNames[0]];
-    const N = out.dims[2], d = out.data, boxes = [];
-    for (let i = 0; i < N; i++) {                       // saída [1, 5, N]: cx, cy, w, h, confiança
-      const sc = d[4 * N + i]; if (sc < YOLO_CONF) continue;
-      const cx = d[i], cy = d[N + i], w = d[2 * N + i], h = d[3 * N + i];
-      boxes.push({ class: 'person', score: sc, bbox: [(cx - w / 2 - ox) / s, (cy - h / 2 - oy) / s, w / s, h / s] });
+  async function detectTiles(el, vw, vh, my) {
+    full.width = vw; full.height = vh; full.getContext('2d').drawImage(el, 0, 0, vw, vh);
+    const all = await model.detect(full, 40, 0.4);
+    const w = vw / GRID_X * OVERLAP, h = vh / GRID_Y * OVERLAP;
+    for (let i = 0; i < GRID_X; i++) for (let j = 0; j < GRID_Y; j++) {
+      if (my !== epoch) return [];
+      const x = i * (vw - w) / (GRID_X - 1), y = j * (vh - h) / (GRID_Y - 1), k = w / 640;
+      tile.width = 640; tile.height = Math.round(h / k);
+      tctx.drawImage(full, x, y, w, h, 0, 0, tile.width, tile.height);
+      (await model.detect(tile, 40, 0.35)).forEach(p => all.push({ class: p.class, score: p.score, bbox: [x + p.bbox[0] * k, y + p.bbox[1] * k, p.bbox[2] * k, p.bbox[3] * k] }));
     }
-    boxes.sort((a, b) => b.score - a.score);            // supressão de caixas repetidas (NMS)
+    all.sort((a, b) => b.score - a.score);
     const keep = [];
-    for (const b of boxes) if (keep.every(k => iouXYWH(k.bbox, b.bbox) < YOLO_IOU)) keep.push(b);
+    for (const b of all) if (!keep.some(q => repetida(q, b))) keep.push(b);
     return keep;
-  }
-  function iouXYWH(a, b) {
-    const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
-    const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1); return i / (a[2] * a[3] + b[2] * b[3] - i || 1);
   }
   let detecting = false;
   async function detect(el, vw, vh) {
@@ -193,8 +183,7 @@
   async function detectInner(el, vw, vh, my) {
     const t = fit(vw, vh);
     sctx.drawImage(el, t.ox, t.oy, vw * t.s, vh * t.s);      // congela o quadro que será analisado
-    let preds = await model.detect(el, 40, 0.4);
-    if (yolo) preds = preds.filter(p => p.class !== 'person').concat(await yoloPersons(el, vw, vh));
+    const preds = await detectTiles(el, vw, vh, my);
     if (my !== epoch) return;                     // a fonte foi trocada durante a análise: não mostrar nada deste quadro
     const now = performance.now(), dtReal = lastDetectTs ? (now - lastDetectTs) / 1000 : 0.5; lastDetectTs = now;
     const raw = preds.filter(p => p.class === 'person' || p.class === 'dining table' || M.ITEMS.has(p.class)).map(p => ({ cls: p.class, x: p.bbox[0] * t.s + t.ox, y: p.bbox[1] * t.s + t.oy, w: p.bbox[2] * t.s, h: p.bbox[3] * t.s, score: p.score }));

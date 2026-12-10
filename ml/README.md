@@ -1,15 +1,14 @@
-# Modelo de mesas e pessoas
+# Modelo de mesas e pessoas (hackathon)
 
-Detector de pessoas treinado com quadros das câmeras cedidas pela Bovinu's. Os quadros e os vídeos completos **não** estão no repositório.
+No hackathon, treinamos um detector de pessoas com quadros das câmeras cedidas pela Bovinu's:
 
-Ordem dos scripts:
+1. Escolha de quadros dos vídeos (1 a cada 10 s).
+2. Caixas de "pessoa" geradas por um YOLOv8l (pseudo-rótulos).
+3. Ajuste (fine-tune) de um YOLOv8 nano e exportação para ONNX.
+4. Medição de mesas e pessoas nos 4 cortes de 2 min (`site/data/medicao-cortes.json`).
 
-| Script | Para quê |
-|---|---|
-| `achar_quadro.py` | Escolhe quadros dos vídeos (1 a cada 10 s) |
-| `pseudo_label.py` | Gera as caixas de "pessoa" com o YOLOv8l (pseudo-rótulos) |
-| `train.py` | Ajusta (fine-tune) um YOLOv8 nano e exporta para ONNX |
-| `medir_cortes.py` | Mede mesas e pessoas nos 4 cortes de 2 min e grava `site/data/medicao-cortes.json` |
-| `anotar_passo1.py`, `anotar_passo2.py`, `anotar_passo3.py` | Desenham as marcações das imagens dos passos do site |
+Resultado: mAP50 de 0,88 no teste. É a concordância com o modelo grande, não com a verdade absoluta.
 
-Resultado: mAP50 de 0,88 no teste. É a concordância com o modelo grande, não com a verdade absoluta. O modelo final roda no navegador (`site/models/mesas-yolov8n.onnx`).
+**Crédito:** [YOLOv8, da Ultralytics](https://github.com/ultralytics/ultralytics), licenciado sob AGPL-3.0. O modelo treinado e os scripts que dependiam dele não fazem parte desta versão pública. As demos usam o COCO-SSD (Apache 2.0).
+
+`anotar_passo2.py` desenha as marcações da imagem do passo 02 e não usa o YOLO.

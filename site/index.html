@@ -75,7 +75,7 @@
       <div class="ph" id="videoPh">Vídeo de apresentação (motion graphics) em produção.</div>
     </div>
     <div class="cta reveal">
-      <div><b>Quer ver o modelo trabalhando?</b><p>Envie um vídeo de mesas e nosso modelo treinado (machine learning) mostra, aqui mesmo no seu navegador, quem está sentado, quem é garçom e o que ficou na mesa.</p></div>
+      <div><b>Quer ver o modelo trabalhando?</b><p>Envie um vídeo de mesas e um modelo de machine learning (COCO-SSD) mostra, aqui mesmo no seu navegador, quem está sentado, quem é garçom e o que ficou na mesa.</p></div>
       <div class="cta-btns">
         <button class="primary" id="ctaTest" type="button">Quero testar com um vídeo</button>
         <button id="ctaSim" type="button">Ver exemplo simulado</button>
@@ -129,7 +129,7 @@
 <section id="medido" style="background:var(--bg-2)">
   <div class="wrap">
     <h2 class="reveal">Medido nas câmeras <span class="grad">de verdade.</span></h2>
-    <p class="lead reveal">O modelo de machine learning, treinado com os vídeos da Bovinu's, alimentou os gráficos abaixo. Usamos cortes de 2 minutos de cada câmera: um no pico e outro fora do pico.</p>
+    <p class="lead reveal">No hackathon, um modelo de machine learning que treinamos com os vídeos da Bovinu's alimentou os gráficos abaixo. Usamos cortes de 2 minutos de cada câmera: um no pico e outro fora do pico.</p>
     <ol class="fluxo reveal">
       <li><b>Vídeos da Bovinu's</b><span>2 câmeras do buffet</span></li>
       <li><b>Modelo treinado</b><span>machine learning</span></li>
@@ -142,7 +142,7 @@
         <figure><figcaption>Buffet 2 · <span id="mdSub2"></span></figcaption><canvas class="chart" id="mdC2"></canvas></figure>
       </div>
       <div class="legend"><span class="lg pico"></span> pico (13h14 a 13h16) <span class="lg apos"></span> depois do pico (13h54 a 13h56)</div>
-      <p class="note">Linhas: quantas mesas calibradas tinham alguém sentado ou junto delas, a cada 5 segundos. É uma <b>medição nossa</b>, feita pelo modelo treinado nos vídeos cedidos pela Bovinu's (treino e teste em minutos diferentes), não um número da empresa. Só estes quatro cortes foram usados, não os vídeos inteiros. Limite: pessoa passando perto de uma mesa também conta, e o modelo ainda erra de vez em quando.</p>
+      <p class="note">Linhas: quantas mesas calibradas tinham alguém sentado ou junto delas, a cada 5 segundos. É uma <b>medição nossa</b>, feita no hackathon pelo modelo que treinamos nos vídeos cedidos pela Bovinu's (treino e teste em minutos diferentes; esta versão pública usa o COCO-SSD), não um número da empresa. Só estes quatro cortes foram usados, não os vídeos inteiros. Limite: pessoa passando perto de uma mesa também conta, e o modelo ainda erra de vez em quando.</p>
     </div>
   </div>
 </section>
@@ -189,7 +189,7 @@
         <div class="par reveal">
           <div class="dor"><i class="num">3</i><h3>Limpeza do salão</h3><p>Mesa que sai e demora a ser limpa trava a próxima família, derruba o giro do salão e piora a avaliação.</p></div>
           <svg class="seta-mini" viewBox="0 0 40 44" width="28" height="30" aria-hidden="true"><path d="M20 3 V30 M8 20 L20 34 L32 20" fill="none" stroke="#3ddc84" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="sol"><span class="sol-tag">Nossa resposta</span><p>O modelo treinado já separa mesa em uso de mesa livre (a precisão exata é medida no levantamento inicial). Com isso saem dados de <b>quais praças demoram mais para limpar</b>, a média por praça, e um alerta ao metre responsável para a limpeza daquela mesa.</p></div>
+          <div class="sol"><span class="sol-tag">Nossa resposta</span><p>No hackathon, o modelo que treinamos já separava mesa em uso de mesa livre (a precisão exata é medida no levantamento inicial). Com isso saem dados de <b>quais praças demoram mais para limpar</b>, a média por praça, e um alerta ao metre responsável para a limpeza daquela mesa.</p></div>
         </div>
         <div class="par reveal">
           <div class="dor"><i class="num">4</i><h3>Qualidade da comida</h3><p>Ninguém tem dado de qual item acaba primeiro, em que hora e quanto tempo a comida fica na cuba.</p></div>
@@ -359,7 +359,7 @@
           <tr><td><b>Serviço de IA por uso</b></td><td>Cobrado por imagem: cresce com câmeras e quadros</td><td>Sem preço fixo. 4 câmeras com 1 quadro a cada 5 s por 4 h de pico dão cerca de 11.500 quadros por dia, a multiplicar pelo preço por imagem do serviço escolhido (a consultar).</td></tr>
           <tr class="grupo"><td colspan="3">Comum às duas rotas</td></tr>
           <tr><td><b>Sensores de peso nas cubas</b> (opcional)</td><td>Piloto em 3 cubas: R$ 2,5 a 6 mil. 15 a 20 cubas: R$ 16 a 39 mil</td><td>Estimativa nossa a partir de preços de células de carga e plataformas de inox encontrados na internet, em euros, convertidos a R$ 6 por euro. <b>Sem cotação em reais.</b> A câmera sozinha pode bastar.</td></tr>
-          <tr><td><b>Implantação</b></td><td>Não precificado</td><td>Calibrar mesas e cubas, integrar e treinar a equipe: horas de trabalho que o levantamento inicial mede. Nosso protótipo é aberto; o detector é YOLOv8 (AGPL-3.0), a revisar para uso comercial.</td></tr>
+          <tr><td><b>Implantação</b></td><td>Não precificado</td><td>Calibrar mesas e cubas, integrar e treinar a equipe: horas de trabalho que o levantamento inicial mede. Uma implantação comercial exige revisar as licenças dos componentes.</td></tr>
         </tbody>
       </table>
       <p class="note"><b>Resumo do piloto de mesas:</b> usando as câmeras e o servidor que a casa já tem, o custo de equipamento pode ser zero; se o servidor não aguentar, cerca de R$ 4 a 5 mil de um mini-PC.</p>
@@ -381,7 +381,7 @@
     </div>
     <div class="saber-notas">
       <div class="reveal"><b>Privacidade (LGPD)</b><p>Sem reconhecimento facial. A IA lê mesas, pratos e contagens e não identifica pessoas. Aviso no salão e retenção mínima de imagem.</p></div>
-      <div class="reveal"><b>Licenças e patentes</b><p>Projeto acadêmico e demonstrativo. Nosso detector de pessoas é um YOLOv8 ajustado (AGPL-3.0) e o código que o treina está neste repositório. Uma implantação comercial exige revisar licenças e patentes.</p></div>
+      <div class="reveal"><b>Licenças e patentes</b><p>Projeto acadêmico e demonstrativo. No hackathon, treinamos um YOLOv8 (Ultralytics, AGPL-3.0); esta versão pública usa o COCO-SSD (Apache 2.0). Código e textos da equipe têm direitos reservados. Uma implantação comercial exige revisar licenças e patentes.</p></div>
       <div class="reveal"><b>Escopo respeitado</b><p>Sem mexer em pagamento, balança, cozinha, compras ou estoque. O atendimento continua humano: a IA só avisa.</p></div>
     </div>
   </div>
@@ -395,7 +395,7 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/main.js?v=11"></script>
 <script src="js/mesas-core.js?v=2"></script>
-<script src="js/mesas.js?v=12"></script>
+<script src="js/mesas.js?v=13"></script>
 <script src="js/medido.js?v=2"></script>
 <script src="js/fila-core.js"></script>
 <script src="js/fila.js?v=3"></script>

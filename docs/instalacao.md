@@ -217,7 +217,7 @@ Para decidir, a gerência compara o custo de cada módulo com o que ele pode evi
 
 ## 14. Limites do protótipo desta proposta
 
-- A demonstração roda no navegador com um modelo genérico (COCO-SSD). **Foi testada em vídeos de estoque**, e não em imagens da Bovinu's.
+- A demonstração roda no navegador com um modelo genérico (COCO-SSD). Por ser genérico, ele erra mais nas câmeras do salão do que o modelo ajustado no hackathon.
 - A **fila**, a **lotação** e a **série de reposições das cubas** são **simulações** com hipóteses declaradas, rotuladas como "simulado" na página.
 - O mix do prato e o nível das cubas usam **heurísticas de cor**, e não modelos treinados.
 - Nenhum número da página foi inventado como se fosse da Bovinu's.

@@ -64,12 +64,12 @@ node site/js/mesas-core.test.js     # testes da lógica (também fila-core e cub
 
 ```
 README.md        esta página: resumo, links e como rodar
-site/            o protótipo (HTML, CSS, JS, modelo ONNX e bibliotecas)
+site/            o protótipo (HTML, CSS, JS e bibliotecas)
 prints/          as 5 capturas de tela do protótipo
 video/           vídeo de apresentação (1 min 48 s)
 slides/          apresentação de 5 slides, em PDF e PPTX
 docs/            documentação (veja abaixo)
-ml/              código do modelo: preparo dos quadros, treino e medição
+ml/              como o modelo do hackathon foi feito
 ```
 
 **O que tem em `docs/`:** os textos de apoio, para quem quiser ir além do README.
@@ -79,13 +79,13 @@ ml/              código do modelo: preparo dos quadros, treino e medição
 
 ## Como o modelo foi feito
 
-Um **YOLOv8 nano** foi ajustado numa GTX 1650 com quadros dos vídeos cedidos, usando caixas geradas por um YOLOv8l (pseudo-rótulos). Resultado: mAP50 de **0,88** no teste. Foi exportado para **ONNX** e roda no navegador com onnxruntime-web. Detalhes em [`ml/README.md`](ml/README.md).
+No hackathon, um **YOLOv8 nano** (Ultralytics) foi ajustado numa GTX 1650 com quadros dos vídeos cedidos, usando caixas geradas por um YOLOv8l (pseudo-rótulos). Resultado: mAP50 de **0,88** no teste. Esse modelo e o código que dependia dele **não fazem parte desta versão pública**: as demos usam o **COCO-SSD**, que é genérico e erra mais nas câmeras do salão. Os números medidos no site vieram do modelo do hackathon. Detalhes em [`ml/README.md`](ml/README.md).
 
 ## Dados e licenças
 
 - Os 4 cortes de vídeo em `site/video/` (2 min cada) vêm do material cedido pela Bovinu's, com rostos já borrados na origem. Os vídeos completos e os quadros de treino não estão aqui.
-- O detector é **YOLOv8 (Ultralytics, AGPL-3.0)**. Uma implantação comercial exige revisar as licenças.
-- Bibliotecas: **GSAP, TensorFlow.js com COCO-SSD e onnxruntime-web**, cada uma com sua própria licença.
+- Crédito: o modelo treinado no hackathon partiu do **YOLOv8 (Ultralytics, AGPL-3.0)**.
+- Bibliotecas: **GSAP e TensorFlow.js com COCO-SSD**, cada uma com sua própria licença. Veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Autoria e direitos autorais
 

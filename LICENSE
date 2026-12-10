@@ -1,8 +1,8 @@
 LICENÇA PROPRIETÁRIA DE USO — VENDO O INVISÍVEL
 
-Copyright © 2026 BIG Tech
+Copyright © 2026 Breno Santiago Sarcero, Igor de Souza Silva e Giovanna Martinez Belasques Gomes (equipe BIG Tech)
 
-Desenvolvedores:
+Titulares (coautores):
 - Breno Santiago Sarcero
 - Igor de Souza Silva
 - Giovanna Martinez Belasques Gomes
@@ -10,7 +10,7 @@ Desenvolvedores:
 Todos os direitos reservados aos respectivos titulares.
 
 1. Propriedade intelectual
-O projeto **Vendo o Invisível**, desenvolvido pela equipe BIG Tech no Hackathon Tech FMU 2026.2, é protegido pela legislação aplicável de direitos autorais, incluindo a Lei nº 9.610/1998 (Lei de Direitos Autorais).
+O projeto **Vendo o Invisível**, desenvolvido pela equipe BIG Tech no Hackathon Tech FMU 2026.2, é protegido pela Lei nº 9.609/1998 (Lei do Software) e pela Lei nº 9.610/1998 (Lei de Direitos Autorais).
 Esta licença se aplica exclusivamente aos materiais originais desenvolvidos pela equipe, incluindo código-fonte de autoria própria, documentação, textos, layouts, apresentações e elementos visuais originais.
 
 2. Restrições de uso
@@ -21,7 +21,7 @@ Sem autorização prévia e expressa, por escrito, dos respectivos titulares dos
 - Redistribuir, publicar ou sublicenciar esses materiais;
 - Utilizar comercialmente os materiais originais sem autorização.
 
-A disponibilização pública do repositório no GitHub não representa concessão de autorização para usos não permitidos por esta licença.
+A disponibilização pública do repositório no GitHub não representa concessão de autorização para usos não permitidos por esta licença, ressalvados apenas os direitos de visualização e fork dentro do próprio GitHub previstos nos Termos de Serviço da plataforma.
 
 3. Uso comercial
 A utilização comercial dos materiais originais desenvolvidos pela equipe depende de autorização prévia e por escrito dos respectivos titulares.
@@ -41,7 +41,8 @@ A atribuição de créditos não concede, por si só, autorização para copiar,
 Esta licença protege exclusivamente os materiais originais desenvolvidos pela equipe BIG Tech.
 Bibliotecas, frameworks, ferramentas, modelos e demais componentes de terceiros continuam sujeitos às suas respectivas licenças, que prevalecem sobre qualquer disposição desta licença.
 
-O projeto utiliza Ultralytics YOLOv8, licenciado sob AGPL-3.0. Seu uso, distribuição e eventuais aplicações comerciais deverão respeitar integralmente os termos dessa licença ou de uma licença comercial específica.
+Os componentes incluídos neste repositório e suas licenças estão listados em THIRD_PARTY_NOTICES.md.
+Crédito: durante o hackathon, a equipe treinou um modelo a partir do Ultralytics YOLOv8 (AGPL-3.0). Esse modelo e o código que dependia dele não fazem parte desta versão.
 Os vídeos, imagens, dados e demais materiais fornecidos pela Bovinu's permanecem sujeitos aos direitos de seus respectivos titulares e às autorizações aplicáveis.
 
 6. Ausência de garantia
